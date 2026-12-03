@@ -42,13 +42,21 @@ function cutLines(startLine, endLine, label, { includeEnd = false } = {}) {
 
 // ---------- 1. 头部：标题 / 描述 / 不进搜索引擎 ----------
 replaceReOnce(/<title>[^<]*<\/title>/, '<title>身份证号生成器 · 测试数据（非真实号码）</title>', 'title');
+// 顶栏「证件卡」logo 改成自带的 SVG 图标（data URI，零请求），避免浏览器去要 /favicon.ico 得到 404
+const FAVICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'
+  + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>'
+  + '<rect width="24" height="24" rx="6" fill="url(#g)"/>'
+  + '<g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
+  + '<rect x="3.5" y="6" width="17" height="12" rx="2.5"/><circle cx="9" cy="12" r="1.8"/>'
+  + '<path d="M6.5 16c.6-1.5 1.6-2.2 2.5-2.2s1.9.7 2.5 2.2"/><path d="M14.5 10h4M14.5 12.5h3M14.5 15h2.4"/></g></svg>';
 replaceOnce(
   '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n',
   '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
   + '<meta name="description" content="身份证号生成器（测试数据）：按 GB 11643-1999 校验规则生成可通过标准校验的 18 位测试号码，'
   + '支持省份、年龄段、认证结果（第 17 位）筛选与本地去重。纯前端本地生成，不上传任何数据。">\n'
-  + '<meta name="robots" content="noindex">\n',
-  'meta description / robots',
+  + '<meta name="robots" content="noindex">\n'
+  + `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(FAVICON_SVG)}">\n`,
+  'meta description / robots / icon',
 );
 replaceOnce('<head>\n', '<head>\n<!-- 本文件由 build.mjs 自动生成，请勿手改；要改请改源文件后重新构建 -->\n', '生成标记');
 
