@@ -248,15 +248,16 @@
     .shell{grid-template-columns:1fr}
     .side{position:static;flex-direction:row;flex-wrap:wrap}
     .side-t{width:100%}
-  }
-  /* 公网版补充：放开 grid 子项的最小宽度，让 .tablebox 的横向滚动在窄屏生效 */
-  .content,.res{min-width:0}
-  /* 公网版补充（仅窄屏）：顶栏标签不参与挤压、放不下就整组换行，避免被压成竖排单字 */
-  @media(max-width:960px){
+    /* 窄屏修复：.res 是 grid 子项，默认 min-width:auto 会被结果表撑开，.tablebox 自己的横向滚动触发不了、整页溢出。
+       放开后窄屏由 .tablebox 内部滚动，表格布局不变。只在窄屏放开：桌面宽度保留卡片随数据自适应变宽的原行为 */
+    .content,.res{min-width:0}
+    /* 顶栏标签不参与挤压，放不下就整组换行，避免被压成竖排单字 */
     header{flex-wrap:wrap}
     .head-tag{margin-left:auto}
     .pill{white-space:nowrap}
   }
+  /* 公网版补充：访客窗口宽度不可控，全宽度放开 grid 子项最小宽度，窄时由 .tablebox 内部滚动，任何宽度不整页溢出 */
+  .content,.res{min-width:0}
 </style>
 </head>
 <body>

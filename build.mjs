@@ -97,20 +97,17 @@ replaceOnce(
   '页脚公网说明',
 );
 
-// ---------- 8. 窄屏修复：.res 是 grid 子项，默认 min-width:auto 会被定宽表格撑到最小内容宽（约 923px），
-//                .tablebox 自己的 overflow-x:auto 永远触发不了，变成整页溢出。放开后由 .tablebox 内部滚动，表格布局不动 ----------
+// ---------- 8. 窄屏：源文件只在 ≤960px 放开 grid 子项的最小宽度（桌面宽度保留「结果卡随数据自适应变宽」的原行为）。
+//                公网访客的窗口宽度不可控，这里全宽度放开，保证任何宽度都不整页溢出；
+//                公网版没有 200px 侧栏、结果卡宽 ~1014px，≥1138px 的窗口里表格（885px）都是完整显示，不会出滚动条。
+//                顶栏标签换行规则源文件已自带，不再注入 ----------
+if (!text.includes('.content,.res{min-width:0}')) throw new Error('[build] 源文件缺少窄屏 min-width 修复规则，请先确认源文件版本');
 replaceOnce(
   '</style>',
-  '  /* 公网版补充：放开 grid 子项的最小宽度，让 .tablebox 的横向滚动在窄屏生效 */\n'
+  '  /* 公网版补充：访客窗口宽度不可控，全宽度放开 grid 子项最小宽度，窄时由 .tablebox 内部滚动，任何宽度不整页溢出 */\n'
   + '  .content,.res{min-width:0}\n'
-  + '  /* 公网版补充（仅窄屏）：顶栏标签不参与挤压、放不下就整组换行，避免被压成竖排单字 */\n'
-  + '  @media(max-width:960px){\n'
-  + '    header{flex-wrap:wrap}\n'
-  + '    .head-tag{margin-left:auto}\n'
-  + '    .pill{white-space:nowrap}\n'
-  + '  }\n'
   + '</style>',
-  '窄屏 min-width 修复',
+  '公网版全宽度 min-width',
 );
 
 // ---------- 断言：产物里绝不能残留任何内网信息 / 网络请求 ----------
